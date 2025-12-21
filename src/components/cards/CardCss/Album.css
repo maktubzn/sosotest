@@ -8,7 +8,7 @@
 }
 
 .album-title {
-  font-family: 'Orbitron', sans-serif;
+  font-family: "Orbitron", sans-serif;
   font-size: clamp(1.6rem, 5vw, 2.4rem);
   text-align: center;
   color: var(--sabrina-champagne);
@@ -22,6 +22,26 @@
   align-items: start;
 }
 
+.h1alb1 {
+  font-family: "Arial", sans-serif;
+  font-size: clamp(1.2rem, 1vw, 1.6rem);
+  text-align: center;
+  color: var(--sabrina-champagne);
+  /* margin-top: 12px; */
+}
+
+.videoalb1 {
+  display: block;
+  margin-top: 4%;
+  width: 100%;
+  height: auto;
+  padding: 4%;
+  /* border-radius: 20px; */
+
+  /* Estilos adicionais para visualização */
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
 .album-card {
   background-color: rgba(255, 255, 255, 0.04);
   border: 1px solid rgba(255, 255, 255, 0.08);
@@ -30,12 +50,20 @@
   box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45), 0 0 12px var(--shadow-warm);
 }
 
-.album-card.left {
-  transform: rotate(-3deg) translateY(6px);
+.slide-left {
+  opacity: 0;
+  transform: translateX(-40px) scale(0.96);
+  transition: transform 420ms ease, opacity 420ms ease;
 }
-
-.album-card.right {
-  transform: rotate(2.5deg) translateY(-4px);
+.slide-right {
+  opacity: 0;
+  transform: translateX(40px) scale(0.96);
+  transition: transform 420ms ease, opacity 420ms ease;
+}
+.slide-left.in,
+.slide-right.in {
+  opacity: 1;
+  transform: translateX(0) scale(1);
 }
 
 .album-card img,
@@ -49,15 +77,27 @@
   margin-top: 22px;
   text-align: center;
   color: var(--blush-rose);
-  font-size: clamp(1rem, 3.2vw, 1.2rem);
+  font-size: clamp(1.5rem, 3.2vw, 1.2rem);
 }
 
 @media (max-width: 900px) {
   .album-grid {
     grid-template-columns: 1fr;
   }
-  .album-card.left,
-  .album-card.right {
+  .slide-left,  
+  .slide-right {
     transform: none;
+    opacity: 1;
   }
+}
+
+.artist-card {
+  padding: 18px;
+}
+.artist-card h4 {
+  color: var(--sabrina-champagne);
+  margin-bottom: 8px;
+}
+.artist-card p {
+  color: var(--blush-rose);
 }

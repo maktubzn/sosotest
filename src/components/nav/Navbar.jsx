@@ -17,7 +17,7 @@ export default function Navbar() {
   return (
     <nav className="navbar">
       <div className="container nav-inner">
-        <div className="nav-brand" onClick={() => go('#/')}>Soso Music</div>
+        <div className="nav-brand" onClick={() => go('#/')}>Pagina da Soso</div>
         <div className="nav-links">
           <button className="nav-link" onClick={() => go('#/reclamacoes')}>Reclamações</button>
         </div>

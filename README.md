@@ -4,72 +4,77 @@ Um projeto mobile‑first feito com carinho, focado em uma experiência românti
 
 ## Visão Geral
 
-- Tema romântico com paleta em tons de rosa e lilás.
-- Áudio de fundo com autoplay, mudo e volume responsivo.
-- Players do Spotify que pausam o áudio de fundo ao interagir.
-- Navbar com blur rosa; drawer em mobile com “Reclamações”.
-- Página de Reclamações com fundo animado e envio para WhatsApp.
-- Calendário com destaque fixo no dia 11 e mês travado em Dezembro.
+- **Mobile‑first:** Transições suaves, responsividade total e destaque na paleta cobre/ruivo.
+- **Experiência Imersiva:** Modal inicial "Sua biblioteca Soso" que garante o autoplay do áudio ao primeiro toque.
+- **Áudio Persistente:** O player de música é global (`App.jsx`), ou seja, a música não para ao navegar entre as páginas.
+- **Interatividade:**
+  - **Spotify Embeds:** Tocam um por vez e pausam automaticamente o áudio de fundo.
+  - **Reclamações & Mimos:** Página com animações modernas e formulário estilizado.
+  - **Favoritos:** Seção dedicada a comidas e filmes com roteamento próprio.
+- **Navegação Fluida:** Navbar com drawer animado e botão "Voltar ao Início" no rodapé.
 
-## Como eu construí (passo a passo)
+## Novidades (Última Atualização)
 
-1. Criei a base do app em React (Vite) e estruturei componentes: `Hero`, `CardMusic`, `CardAlbum`, `Audio`, `Navbar`, `Calendar`, `Reclamacoes`.
-2. Modelei estilos globais (`src/style.css`) com variáveis de cores e animações, priorizando telas de celular (clamp, media queries, containers).
-3. Adaptei a tipografia e sombras para “liberar paixão nos olhos”: glows suaves e fundos com gradiente animado.
-4. Implementei o áudio de fundo:
-   - Autoplay com desbloqueio no primeiro toque.
-   - Botão de mudo confiável e volume responsivo.
-   - Pausa automática quando qualquer player do Spotify recebe interação.
-5. Criei a Navbar fixa com blur rosa; no mobile, drawer lateral com overlay.
-6. Construi a página de Reclamações com visual “glass”, inputs e envio para WhatsApp.
-7. Reescrevi o calendário para não depender de libs externas; destaquei sempre o dia 11 e travei o mês em Dezembro.
+1. **Áudio Global Inteligente:**
+   - O player agora reside na raiz do app, mantendo a música tocando mesmo ao ir para "Reclamações" ou abrir um filme.
+   - Lógica de "Start" forçado no clique inicial para burlar bloqueios de autoplay em navegadores mobile.
+   - Controle de volume independente do botão de Mute.
 
-## Rodar localmente
+2. **Páginas de Filmes (Roteamento):**
+   - Cada filme favorito tem sua própria página (`#/movie/notebook`, `#/movie/mammamia`, etc.).
+   - Páginas ricas com sinopse, elenco, frase marcante e **trilha sonora temática** para cada filme.
+   - Botão de voltar integrado e transições suaves.
+
+3. **Design "Humanizado":**
+   - Textos reescritos para soar mais pessoal e romântico ("Histórias que eu viveria com você" em vez de "Filmes").
+   - Menu mobile (três listras) com fundo sólido, animação lateral e destaque para a área de "Mimos".
+   - Ajustes de zoom no iOS (fontes de 16px em inputs) para evitar quebra de layout.
+
+## Estrutura dos Arquivos
+
+- `src/App.jsx` – Gerenciador de rotas (HashRouter manual), áudio global e estrutura base.
+- `src/style.css` – Estilos globais, animações (fade-in, slide), variáveis de cor e media queries.
+- **Componentes Principais:**
+  - `src/components/audio/Audio.jsx` – Lógica avançada de player (volume, eventos de pause/play externos).
+  - `src/components/favorites/Favorites.jsx` – Seção de comidas e filmes com links internos.
+  - `src/components/favorites/pages/` – Páginas individuais dos filmes (MoviePage.jsx genérico).
+  - `src/components/nav/Navbar.jsx` – Menu fixo com drawer lateral animado e fundo blur.
+  - `src/components/Reclamacoes.jsx` – Formulário moderno com validação divertida.
+  - `src/components/cards/` – Cards do Spotify e Álbum de fotos/vídeos com efeitos de scroll.
+
+## Como Rodar Localmente
+
+1. **Instale as dependências:**
+   ```bash
+   npm install
+   ```
+2. **Inicie o servidor de desenvolvimento:**
+   ```bash
+   npm run dev
+   ```
+3. **Acesse:** `http://localhost:5173/`
+
+## Deploy
+
+Para subir as atualizações para o GitHub:
 
 ```bash
-npm install
-npm run dev
-```
-
-Abra `http://localhost:5173/` (ou a porta mostrada).
-
-## Estrutura dos arquivos
-
-- `src/App.jsx` – composição e roteamento por hash (`#/` e `#/reclamacoes`).
-- `src/style.css` – paleta, animações, navbar, áudio, calendário e página de reclamações.
-- `src/components/audio/Audio.jsx` – player de fundo.
-- `src/components/nav/Navbar.jsx` – navbar com drawer mobile.
-- `src/components/Reclamacoes.jsx` – formulário com envio via WhatsApp.
-- `src/components/nav/Calendar.jsx` – calendário simples (mobile‑friendly), travado em Dezembro, destaque no dia 11.
-- `src/components/cards/CardMusic.jsx` – embeds do Spotify com pausa do áudio de fundo.
-- `src/components/cards/CardAlbum.jsx` – cards visuais “tortos”, com foto e vídeo de exemplo.
-
-## Deploy no GitHub
-
-1. Instale o Git para Windows: https://git-scm.com/download/win
-2. No diretório do projeto, execute:
-
-```bash
-git init
-git add -A
-git commit -m "feat: initial site setup and features"
-git branch -M main
-git remote add origin https://github.com/maktubzn/sosotest.git
-git push -u origin main
+git add .
+git commit -m "feat: atualização completa com áudio global e páginas de filmes"
+git push origin main
 ```
 
 Depois disso, o repositório ficará disponível em:
 
 `https://github.com/maktubzn/sosotest`
 
-## Notas de uso
+## Notas de Uso
 
-- Em mobile, o autoplay pode exigir uma interação inicial. O primeiro toque libera a reprodução suave.
-- O botão “Som/Mudo” altera `audio.muted` e aplica um fade ao desmutar.
-- Interações com Spotify pausam o áudio de fundo para evitar sobreposição.
-- Em `Reclamações`, se o nome não começar com “S“, aparece um alerta (“voce é msm a soso?”), mas o envio é permitido; se começar com “S“, aparece “sabia que era voce” na página.
+- **Autoplay:** O site espera o primeiro clique (no modal de entrada) para iniciar o áudio. Isso é proposital para respeitar as políticas de navegadores.
+- **Spotify:** Ao dar play em um card do Spotify, o áudio de fundo pausa suavemente.
+- **Calendário:** Tente clicar no dia 11 ou navegar entre os meses para ver as mensagens escondidas.
+- **Easter Eggs:** Tente digitar um nome que começa com "S" na página de reclamações...
 
-## Como me senti construindo
+## Dedicatória
 
-Foi uma experiência divertida e carinhosa: pensar nos detalhes, priorizar o celular, criar transições suaves e um clima romântico. Cada tela foi feita para causar aquela sensação de “meu universo particular”.
-
+Feito para ser um universo particular. Cada detalhe, da cor do botão à transição da música, foi pensado para criar uma atmosfera única.
